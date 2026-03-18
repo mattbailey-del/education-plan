@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Atlas Academy — Education Plan</title>
+  <style>
+    :root {
+      --primary: #1a1f36;
+      --accent: #4f46e5;
+      --accent-light: #818cf8;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--surface-2);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #2d3a6b 100%);
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(79,70,229,0.3);
+      border: 1px solid var(--accent-light);
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    /* STAT CARDS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-card .value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-card .value.bad { color: var(--red); }
+    .stat-card .value.good { color: var(--green); }
+    .stat-card .label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* SECTION */
+    section {
+      margin-bottom: 48px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .phase-badge {
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .phase-badge.p2 { background: #7c3aed; }
+    .phase-badge.p3 { background: #0891b2; }
+    .phase-badge.p4 { background: var(--green); }
+    .phase-badge.infra { background: var(--yellow); color: #1e293b; }
+    .phase-badge.metrics { background: var(--red); }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    thead th {
+      background: var(--surface-3);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr:hover { background: var(--surface-2); }
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* LEVEL BADGES */
+    .level {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .level.beginner    { background: #d1fae5; color: #065f46; }
+    .level.intermediate { background: #dbeafe; color: #1e40af; }
+    .level.advanced    { background: #ede9fe; color: #4c1d95; }
+    .level.mastery     { background: #fef3c7; color: #92400e; }
+
+    /* PRIORITY */
+    .priority {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+    .priority.high   { background: #fee2e2; color: #991b1b; }
+    .priority.medium { background: #fef3c7; color: #92400e; }
+
+    /* TWO COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* EMAIL TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .timeline-item .trigger {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .timeline-item .email-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .timeline-item .email-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* PRINCIPLES */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .principle {
+      background: linear-gradient(135deg, #f8fafc, white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .principle .num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .principle h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .principle p  { font-size: 13px; color: var(--text-muted); }
+
+    /* METRIC COMPARISON */
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-name { font-size: 14px; font-weight: 600; }
+    .metric-vals { display: flex; gap: 24px; }
+    .metric-val  { text-align: center; }
+    .metric-val .val { font-size: 18px; font-weight: 800; }
+    .metric-val .val.bad  { color: var(--red); }
+    .metric-val .val.good { color: var(--green); }
+    .metric-val .lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+
+    /* TAGS */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* VIDEO STRUCTURE BOX */
+    .video-structure {
+      background: var(--surface-3);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 13px;
+    }
+    .video-structure ol { padding-left: 20px; }
+    .video-structure li { padding: 4px 0; }
+    .video-structure li span { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Search Atlas Academy</div>
+  <h1>Education Plan & Restructuring Proposal</h1>
+  <p>A complete strategy to improve course completion, learner engagement, and certification outcomes.</p>
+</header>
+
+<main>
+
+  <!-- PROBLEM STATS -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge metrics">Current State</span>
+      <h2>The Completion Problem</h2>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="value bad">82%</div>
+        <div class="label">Registered, never started</div>
+      </div>
+      <div class="stat-card">
+        <div class="value bad">9.2%</div>
+        <div class="label">Reach &gt;50% completion</div>
+      </div>
+      <div class="stat-card">
+        <div class="value bad">5.6%</div>
+        <div class="label">Reach &gt;25% completion</div>
+      </div>
+      <div class="stat-card">
+        <div class="value good">2</div>
+        <div class="label">Courses with &gt;4% completion rate</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Root Causes</h3>
+      <div class="two-col" style="margin-top:12px">
+        <div>
+          <strong style="font-size:14px">Sign-ups aren't the problem.</strong>
+          <p>Motivating registrants to start is — a better welcome sequence and drip emails are needed.</p>
+        </div>
+        <div>
+          <strong style="font-size:14px">Course structure drives drop-off.</strong>
+          <p>Starting with a 40-minute video causes learners to defer. They say "I'll come back when I have time" — and don't.</p>
+        </div>
+        <div>
+          <strong style="font-size:14px">Engagement drops off fast.</strong>
+          <p>Content depth, flow, and pace are not calibrated for online learners.</p>
+        </div>
+        <div>
+          <strong style="font-size:14px">AI avatar videos underperform.</strong>
+          <p>No breathing, pauses, or inflection. Non-stop words make content harder to absorb over 2–3 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 1 -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge">Phase 1 — 30–60 Days</span>
+      <h2>Quick Wins: Rebuild from Existing Assets</h2>
+    </div>
+
+    <div class="card">
+      <h3>Chunk Every Course into 3–4 Minute Videos</h3>
+      <p>Hard cap: 5 minutes per video. Total course: under 1 hour. Ship edited content now, redevelop later.</p>
+    </div>
+
+    <div class="card">
+      <h3>Example — Local SEO &amp; GBP Mastery Webinar → 7 Videos</h3>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Segment Title</th><th>Timestamp</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Intro to Local</td><td>00:00–03:05</td><td></td></tr>
+            <tr><td>2</td><td>Local Ranking Factors</td><td>04:13–07:35</td><td>Edit down for time</td></tr>
+            <tr><td>3</td><td>Website Structure</td><td>07:36–15:20</td><td>Edit down for time</td></tr>
+            <tr><td>4</td><td>DKN</td><td>15:22–18:15</td><td></td></tr>
+            <tr><td>5</td><td>Local Tech Stack &amp; Common Mistakes</td><td>18:18–23:02</td><td></td></tr>
+            <tr><td>6</td><td>Local Ranking Factors Deep Dive</td><td>23:04–30:55</td><td>Include local report by industry</td></tr>
+            <tr><td>7</td><td>Automation</td><td>31:30–36:51</td><td>Needs editing + screencap visuals</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Fix the SEO Mastery Course</h3>
+      <div class="tags">
+        <span class="tag">Move sections 1.1b–1.3 to 300-level</span>
+        <span class="tag">Rewrite in plain language</span>
+        <span class="tag">Add inline definitions</span>
+        <span class="tag">Replace AI avatar videos</span>
+        <span class="tag">Convert heavy text to assignments</span>
+        <span class="tag">Investigate new learning media &amp; tech</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Per-Video Structure (Every Video Must Follow This)</h3>
+      <div class="video-structure" style="margin-top:12px">
+        <ol>
+          <li><strong>Hook</strong> — What you'll learn <span>(~30 sec)</span></li>
+          <li><strong>Content</strong> — Core teaching <span>(2–3 min)</span></li>
+          <li><strong>Summary</strong> — Key takeaway reinforced <span>(~30 sec)</span></li>
+          <li><strong>Mini-check</strong> — 1–2 question quiz or reflection prompt</li>
+          <li><strong>Progress</strong> — Visual progress bar advances; badge unlocks if section complete</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge p2">Phase 2 — 60–180 Days</span>
+      <h2>Full Curriculum Build</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom:16px">Scaffolded course ladder from 101 → 500. Allows pick-and-choose learning, positions Search Atlas as an education company, and builds a framework for paid and free courses.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Course ID</th><th>Title</th><th>Level</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AI-SEO 101</strong></td><td>Website Marketing: Basic Terms, Concepts &amp; Scope</td><td><span class="level beginner">Beginner</span></td></tr>
+            <tr><td><strong>AI-SEO 201</strong></td><td>How Search Engines Work</td><td><span class="level beginner">Beginner</span></td></tr>
+            <tr><td><strong>AI-SEO 210</strong></td><td>Learn SEO — The Right Way</td><td><span class="level beginner">Beginner</span></td></tr>
+            <tr><td><strong>AI-SEO 301</strong></td><td>Applied AI-SEO with Search Atlas</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 305</strong></td><td>Local Search and GBP</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 310</strong></td><td>Dominate Local Search with Search Atlas</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 315</strong></td><td>OTTO 30-Day SOP</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 320</strong></td><td>How ML-Generative Search Works</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 350</strong></td><td>Selling SEO — Landing Clients</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 350</strong></td><td>Increase Profits with CRO</td><td><span class="level intermediate">Intermediate</span></td></tr>
+            <tr><td><strong>AI-SEO 401</strong></td><td>Researching Patents with Patent Atlas</td><td><span class="level advanced">Advanced</span></td></tr>
+            <tr><td><strong>AI-SEO 405</strong></td><td>Search Atlas Tests &amp; Experiments</td><td><span class="level advanced">Advanced</span></td></tr>
+            <tr><td><strong>AI-SEO 450</strong></td><td>Advanced AI &amp; SEO</td><td><span class="level advanced">Advanced</span></td></tr>
+            <tr><td><strong>AI-SEO 500</strong></td><td>Search Atlas Certification</td><td><span class="level mastery">Mastery</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge p3">Phase 3 — Ongoing</span>
+      <h2>Engagement &amp; Completion System</h2>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Gamification &amp; Badges</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Achievement</th><th>Badge</th></tr></thead>
+            <tbody>
+              <tr><td>First video watched</td><td>Learning Started</td></tr>
+              <tr><td>First course completed</td><td>Course Graduate</td></tr>
+              <tr><td>3 courses completed</td><td>SEO Student</td></tr>
+              <tr><td>300-level cluster</td><td>SEO Practitioner</td></tr>
+              <tr><td>400-level cluster</td><td>SEO Specialist</td></tr>
+              <tr><td>Certification (500)</td><td>Search Atlas Certified</td></tr>
+              <tr><td>All free sessions</td><td>SA Power User</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px">Badges display as flair in Circle community — public recognition that incentivizes peers and creates social proof.</p>
+      </div>
+
+      <div class="card">
+        <h3>Email Drip Sequence (Post-Registration)</h3>
+        <div class="timeline" style="margin-top:12px">
+          <div class="timeline-item">
+            <div class="trigger">Day 0</div>
+            <div class="email-title">Welcome + "Start in 5 minutes"</div>
+            <div class="email-desc">Immediate first-action CTA</div>
+          </div>
+          <div class="timeline-item">
+            <div class="trigger">Day 1</div>
+            <div class="email-title">What you'll be able to do after this course</div>
+            <div class="email-desc">Set outcome expectation</div>
+          </div>
+          <div class="timeline-item">
+            <div class="trigger">Day 3</div>
+            <div class="email-title">"Still haven't started? Here's why others did"</div>
+            <div class="email-desc">Social proof — overcome inertia</div>
+          </div>
+          <div class="timeline-item">
+            <div class="trigger">Day 7</div>
+            <div class="email-title">"Your peers are already on lesson 3"</div>
+            <div class="email-desc">FOMO nudge</div>
+          </div>
+          <div class="timeline-item">
+            <div class="trigger">Day 14</div>
+            <div class="email-title">Soft re-engagement + offer office hours</div>
+            <div class="email-desc">Last drip attempt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Triggered Emails (Behavior-Based)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trigger</th><th>Email</th><th>Tone</th></tr></thead>
+          <tbody>
+            <tr><td>First video watched</td><td>"You started! Here's what's next."</td><td>Celebratory</td></tr>
+            <tr><td>3-day inactivity</td><td>"Haven't seen you — can we help?"</td><td>Supportive</td></tr>
+            <tr><td>25% complete</td><td>"Great progress — you're ahead of most learners"</td><td>Motivating</td></tr>
+            <tr><td>50% complete</td><td>"Halfway! You're in the top 10% of learners"</td><td>Social proof</td></tr>
+            <tr><td>75% complete</td><td>"Almost there — don't stop now"</td><td>Urgency</td></tr>
+            <tr><td>Course complete</td><td>Badge + certificate + next course recommendation</td><td>Reward</td></tr>
+            <tr><td>60-day post-completion</td><td>"How are your SEO results?" + next course link</td><td>Retention</td></tr>
+            <tr><td>New course published</td><td>Personalized recommendation based on completed courses</td><td>Upsell</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 4 -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge p4">Phase 4</span>
+      <h2>Free Session Certifications</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom:16px">Track attendance on all free live sessions and award certificates. Identifies untrained users (outreach opportunity) and surfaces power users who can become advocates.</p>
+      <div class="tags">
+        <span class="tag">Onboarding</span>
+        <span class="tag">Smart Ads</span>
+        <span class="tag">AI Content Gen — Content Genius</span>
+        <span class="tag">OTTO SEO: Install &amp; Usage</span>
+        <span class="tag">Backlinks: Link Lab &amp; Digital PR</span>
+        <span class="tag">Site Explorer &amp; Report Builder</span>
+        <span class="tag">Local SEO Automation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFRASTRUCTURE -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge infra">Infrastructure</span>
+      <h2>Requirements for a Successful Program</h2>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>LMS navigation orientation video</td><td><span class="priority high">High</span></td></tr>
+            <tr><td>Centralized course planning doc (tracks all media, assets, status)</td><td><span class="priority high">High</span></td></tr>
+            <tr><td>Pre-course skill assessment</td><td><span class="priority high">High</span></td></tr>
+            <tr><td>Post-course assessment (confirm objectives met)</td><td><span class="priority high">High</span></td></tr>
+            <tr><td>60-day post-course assessment ("60% of learners improved rankings")</td><td><span class="priority medium">Medium</span></td></tr>
+            <tr><td>Office hours program</td><td><span class="priority medium">Medium</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section>
+    <div class="section-header">
+      <span class="phase-badge metrics">Success Metrics</span>
+      <h2>Current State vs. Targets</h2>
+    </div>
+    <div class="card">
+      <div class="metric-row">
+        <div class="metric-name">Registered, never started</div>
+        <div class="metric-vals">
+          <div class="metric-val"><div class="val bad">82%</div><div class="lbl">Current</div></div>
+          <div class="metric-val"><div class="val good">&lt;40%</div><div class="lbl">Target</div></div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">&gt;50% completion rate</div>
+        <div class="metric-vals">
+          <div class="metric-val"><div class="val bad">9.2%</div><div class="lbl">Current</div></div>
+          <div class="metric-val"><div class="val good">&gt;40%</div><div class="lbl">Target</div></div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">&gt;90% completion rate</div>
+        <div class="metric-vals">
+          <div class="metric-val"><div class="val bad">~2%</div><div class="lbl">Current</div></div>
+          <div class="metric-val"><div class="val good">&gt;20%</div><div class="lbl">Target</div></div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Courses with &gt;4% completion</div>
+        <div class="metric-vals">
+          <div class="metric-val"><div class="val bad">2 of 4</div><div class="lbl">Current</div></div>
+          <div class="metric-val"><div class="val good">All</div><div class="lbl">Target</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section>
+    <div class="section-header">
+      <h2>Guiding Principles</h2>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="num">01</div>
+        <h4>Every video must end with a win.</h4>
+        <p>Learners need to feel they achieved something concrete in 3–4 minutes. Structure and micro-achievements drive this.</p>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <h4>Ship edited content now, redevelop later.</h4>
+        <p>Existing assets get you to market fast. Editing for quick deployment comes first — full redevelopment follows.</p>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <h4>Structure drives completion.</h4>
+        <p>A 40-minute video loses people before they start. Chunked, paced content removes the barrier to beginning.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Search Atlas Academy — Education Plan &nbsp;|&nbsp; Prepared March 2026
+</footer>
+
+</body>
+</html>
